@@ -96,7 +96,7 @@ def code(text):
 
 def fig_img(src, alt, caption):
     return (
-        f'<figure><div class="fig"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"></div>'
+        f'<figure><div class="fig"><img src="{esc(src)}" alt="{esc(alt)}"></div>'
         f"<figcaption>{caption} {pill()}</figcaption></figure>"
     )
 
