@@ -16,7 +16,7 @@ Companion project: [iot-incident-agent](https://github.com/cdtalley/iot-incident
 
 ## Production context
 
-This project grew out of my data science work at SentriLock (2022–2025) on IoT device telemetry and access-event data, which delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
+This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on IoT device telemetry and access-event data, which delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
 
 Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) below comes from running this code on synthetic data.
 
