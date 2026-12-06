@@ -1,0 +1,769 @@
+{
+  "data": "synthetic",
+  "stream": {
+    "n_devices": 500,
+    "days": 150,
+    "seed": 42,
+    "covariate_onset": 50,
+    "concept_onset": 95,
+    "heat_shift_c": 7.0,
+    "rssi_shift_db": -6.0,
+    "v2_share": 0.7,
+    "ramp_days": 5,
+    "rollout_days": 10,
+    "weekend_factor": 0.6,
+    "drift_free": false,
+    "seeds": [
+      42,
+      7,
+      11,
+      23,
+      99
+    ]
+  },
+  "sim_config": {
+    "policy": "managed",
+    "serve_start": 28,
+    "initial_holdout_days": 7,
+    "label_delay": 3,
+    "cooldown_days": 7,
+    "schedule_every": 14,
+    "reference_rows": 20000,
+    "psi_threshold": 0.2,
+    "ks_alpha": 0.01,
+    "ks_min_statistic": 0.12,
+    "rebase_days": 14,
+    "patience": 3,
+    "cusum_k": 1.0,
+    "cusum_h": 5.0,
+    "seed": 0
+  },
+  "gate": {
+    "min_labeled": 6000,
+    "min_auc_lift": 0.0,
+    "max_ece": 0.05,
+    "max_shadow_days": 10,
+    "n_boot": 200,
+    "confidence": 0.95,
+    "seed": 0
+  },
+  "retrain": {
+    "window_days": 21,
+    "holdout_days": 4,
+    "min_rows": 10000,
+    "label_rate_bounds": [
+      0.01,
+      0.5
+    ],
+    "max_offline_auc_drop": 0.01
+  },
+  "detectors": [
+    {
+      "detector": "psi",
+      "covariate_detected": "5/5",
+      "covariate_median_delay": 3.0,
+      "concept_detected": "5/5",
+      "concept_median_delay": 2.0,
+      "false_alarms": 0,
+      "false_alarms_per_100_days": 0.0,
+      "control_false_alarms": 0
+    },
+    {
+      "detector": "ks",
+      "covariate_detected": "5/5",
+      "covariate_median_delay": 2.0,
+      "concept_detected": "5/5",
+      "concept_median_delay": 3.0,
+      "false_alarms": 0,
+      "false_alarms_per_100_days": 0.0,
+      "control_false_alarms": 0
+    },
+    {
+      "detector": "ks_no_floor",
+      "covariate_detected": "5/5",
+      "covariate_median_delay": 1.0,
+      "concept_detected": "5/5",
+      "concept_median_delay": 1.0,
+      "false_alarms": 345,
+      "false_alarms_per_100_days": 32.7,
+      "control_false_alarms": 200
+    },
+    {
+      "detector": "performance",
+      "covariate_detected": "4/5",
+      "covariate_median_delay": 8.5,
+      "concept_detected": "5/5",
+      "concept_median_delay": 7.0,
+      "false_alarms": 0,
+      "false_alarms_per_100_days": 0.0,
+      "control_false_alarms": 0
+    }
+  ],
+  "lifecycle": {
+    "seeds": 5,
+    "phases": {
+      "pre_drift": [
+        28,
+        50
+      ],
+      "heat_wave": [
+        50,
+        95
+      ],
+      "firmware_rollout": [
+        95,
+        105
+      ],
+      "after_rollout": [
+        105,
+        150
+      ]
+    },
+    "static": {
+      "auc": {
+        "pre_drift": 0.6688728730851828,
+        "heat_wave": 0.7003971506424408,
+        "firmware_rollout": 0.64234242834983,
+        "after_rollout": 0.6024218137761245
+      },
+      "mean_promotions": 0.0,
+      "mean_retrains": 0.0
+    },
+    "scheduled": {
+      "auc": {
+        "pre_drift": 0.6689836514592225,
+        "heat_wave": 0.7256981987389473,
+        "firmware_rollout": 0.6815187156785953,
+        "after_rollout": 0.7908226697656726
+      },
+      "mean_promotions": 8.0,
+      "mean_retrains": 8.0
+    },
+    "managed": {
+      "auc": {
+        "pre_drift": 0.6688728730851828,
+        "heat_wave": 0.7136999655120289,
+        "firmware_rollout": 0.6723778145895283,
+        "after_rollout": 0.765429037163168
+      },
+      "mean_promotions": 2.6,
+      "mean_retrains": 6.2,
+      "mean_rejected": 3.2,
+      "mean_failed_offline": 0.4
+    },
+    "promotions_total": 13,
+    "promotion_auc_before": 0.672146267976898,
+    "promotion_auc_after": 0.7550234243511997,
+    "promotion_static_after": 0.6465754052454705,
+    "promotions_with_gain": 12,
+    "control": {
+      "retrains": 0,
+      "promotions": 0,
+      "rejected": 0
+    }
+  },
+  "lifecycle_per_seed": [
+    {
+      "phases": {
+        "pre_drift": [
+          28,
+          50
+        ],
+        "heat_wave": [
+          50,
+          95
+        ],
+        "firmware_rollout": [
+          95,
+          105
+        ],
+        "after_rollout": [
+          105,
+          150
+        ]
+      },
+      "static": {
+        "auc": {
+          "pre_drift": 0.676396441895103,
+          "heat_wave": 0.7164051049520699,
+          "firmware_rollout": 0.6514502933632597,
+          "after_rollout": 0.6158167993492832
+        },
+        "promotions": 0,
+        "retrains": 0,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "scheduled": {
+        "auc": {
+          "pre_drift": 0.6741125210372144,
+          "heat_wave": 0.7390969112154813,
+          "firmware_rollout": 0.6894772036567948,
+          "after_rollout": 0.7945667108374965
+        },
+        "promotions": 8,
+        "retrains": 8,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "managed": {
+        "auc": {
+          "pre_drift": 0.676396441895103,
+          "heat_wave": 0.7292085923823365,
+          "firmware_rollout": 0.6825527925568016,
+          "after_rollout": 0.75927571567127
+        },
+        "promotions": 3,
+        "retrains": 7,
+        "rejected": 3,
+        "failed_offline": 1
+      },
+      "promotion_effects": [
+        {
+          "day": 78,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.721134375976804,
+          "auc_after": 0.7582598265964672,
+          "static_auc_after": 0.7152928616753179,
+          "shadow_auc_diff": 0.0223
+        },
+        {
+          "day": 106,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.6391864663319505,
+          "auc_after": 0.6646119171962841,
+          "static_auc_after": 0.6098650012699032,
+          "shadow_auc_diff": 0.0167
+        },
+        {
+          "day": 121,
+          "trigger": "data drift (psi: firmware_v2)",
+          "auc_before": 0.6591799460084605,
+          "auc_after": 0.817786513944668,
+          "static_auc_after": 0.6118888061463973,
+          "shadow_auc_diff": 0.1658
+        }
+      ],
+      "control": {
+        "retrains": 0,
+        "promotions": 0,
+        "rejected": 0
+      },
+      "seed": 42
+    },
+    {
+      "phases": {
+        "pre_drift": [
+          28,
+          50
+        ],
+        "heat_wave": [
+          50,
+          95
+        ],
+        "firmware_rollout": [
+          95,
+          105
+        ],
+        "after_rollout": [
+          105,
+          150
+        ]
+      },
+      "static": {
+        "auc": {
+          "pre_drift": 0.6730439488627264,
+          "heat_wave": 0.6904653458646469,
+          "firmware_rollout": 0.6632330380279154,
+          "after_rollout": 0.6152711444281863
+        },
+        "promotions": 0,
+        "retrains": 0,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "scheduled": {
+        "auc": {
+          "pre_drift": 0.6706660201249296,
+          "heat_wave": 0.721116428574486,
+          "firmware_rollout": 0.6702373932670153,
+          "after_rollout": 0.7850354108494683
+        },
+        "promotions": 8,
+        "retrains": 8,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "managed": {
+        "auc": {
+          "pre_drift": 0.6730439488627264,
+          "heat_wave": 0.6994220600061508,
+          "firmware_rollout": 0.6823921269523143,
+          "after_rollout": 0.7653888411270199
+        },
+        "promotions": 2,
+        "retrains": 6,
+        "rejected": 4,
+        "failed_offline": 0
+      },
+      "promotion_effects": [
+        {
+          "day": 86,
+          "trigger": "data drift (psi: temp_c)",
+          "auc_before": 0.6939092693591499,
+          "auc_after": 0.7299723935506256,
+          "static_auc_after": 0.6747005461994375,
+          "shadow_auc_diff": 0.0456
+        },
+        {
+          "day": 117,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.626533474154166,
+          "auc_after": 0.8239175097194993,
+          "static_auc_after": 0.6208645370658876,
+          "shadow_auc_diff": 0.2107
+        }
+      ],
+      "control": {
+        "retrains": 0,
+        "promotions": 0,
+        "rejected": 0
+      },
+      "seed": 7
+    },
+    {
+      "phases": {
+        "pre_drift": [
+          28,
+          50
+        ],
+        "heat_wave": [
+          50,
+          95
+        ],
+        "firmware_rollout": [
+          95,
+          105
+        ],
+        "after_rollout": [
+          105,
+          150
+        ]
+      },
+      "static": {
+        "auc": {
+          "pre_drift": 0.6896874827065939,
+          "heat_wave": 0.7092056084814697,
+          "firmware_rollout": 0.6224569159061268,
+          "after_rollout": 0.5603822072306934
+        },
+        "promotions": 0,
+        "retrains": 0,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "scheduled": {
+        "auc": {
+          "pre_drift": 0.688926365320731,
+          "heat_wave": 0.7321798773870253,
+          "firmware_rollout": 0.6995186577006944,
+          "after_rollout": 0.7919683856185956
+        },
+        "promotions": 8,
+        "retrains": 8,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "managed": {
+        "auc": {
+          "pre_drift": 0.6896874827065939,
+          "heat_wave": 0.7229924023597336,
+          "firmware_rollout": 0.6843387712005446,
+          "after_rollout": 0.7640500961999397
+        },
+        "promotions": 2,
+        "retrains": 6,
+        "rejected": 4,
+        "failed_offline": 0
+      },
+      "promotion_effects": [
+        {
+          "day": 73,
+          "trigger": "data drift (psi: temp_c)",
+          "auc_before": 0.7090891591289316,
+          "auc_after": 0.7324235403532404,
+          "static_auc_after": 0.7041191233909482,
+          "shadow_auc_diff": 0.0289
+        },
+        {
+          "day": 117,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.64321017343833,
+          "auc_after": 0.8179667398637241,
+          "static_auc_after": 0.5531130028718195,
+          "shadow_auc_diff": 0.1688
+        }
+      ],
+      "control": {
+        "retrains": 0,
+        "promotions": 0,
+        "rejected": 0
+      },
+      "seed": 11
+    },
+    {
+      "phases": {
+        "pre_drift": [
+          28,
+          50
+        ],
+        "heat_wave": [
+          50,
+          95
+        ],
+        "firmware_rollout": [
+          95,
+          105
+        ],
+        "after_rollout": [
+          105,
+          150
+        ]
+      },
+      "static": {
+        "auc": {
+          "pre_drift": 0.6632560408267749,
+          "heat_wave": 0.6886166714248873,
+          "firmware_rollout": 0.6328991826590654,
+          "after_rollout": 0.6081871893041315
+        },
+        "promotions": 0,
+        "retrains": 0,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "scheduled": {
+        "auc": {
+          "pre_drift": 0.6649215127879725,
+          "heat_wave": 0.7150149059732546,
+          "firmware_rollout": 0.6730171963790919,
+          "after_rollout": 0.7862488492372536
+        },
+        "promotions": 8,
+        "retrains": 8,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "managed": {
+        "auc": {
+          "pre_drift": 0.6632560408267749,
+          "heat_wave": 0.7031969452704574,
+          "firmware_rollout": 0.6419679139491729,
+          "after_rollout": 0.7669656990019945
+        },
+        "promotions": 3,
+        "retrains": 6,
+        "rejected": 2,
+        "failed_offline": 1
+      },
+      "promotion_effects": [
+        {
+          "day": 72,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.6922244366955628,
+          "auc_after": 0.7248387668690927,
+          "static_auc_after": 0.6956605131140716,
+          "shadow_auc_diff": 0.0344
+        },
+        {
+          "day": 103,
+          "trigger": "data drift (psi: firmware_v2)",
+          "auc_before": 0.6270156105168306,
+          "auc_after": 0.6476177657728439,
+          "static_auc_after": 0.5983000414395873,
+          "shadow_auc_diff": 0.054
+        },
+        {
+          "day": 118,
+          "trigger": "data drift (psi: firmware_v2)",
+          "auc_before": 0.6589249269845984,
+          "auc_after": 0.8202601975591403,
+          "static_auc_after": 0.6171445441722228,
+          "shadow_auc_diff": 0.1554
+        }
+      ],
+      "control": {
+        "retrains": 0,
+        "promotions": 0,
+        "rejected": 0
+      },
+      "seed": 23
+    },
+    {
+      "phases": {
+        "pre_drift": [
+          28,
+          50
+        ],
+        "heat_wave": [
+          50,
+          95
+        ],
+        "firmware_rollout": [
+          95,
+          105
+        ],
+        "after_rollout": [
+          105,
+          150
+        ]
+      },
+      "static": {
+        "auc": {
+          "pre_drift": 0.641980451134716,
+          "heat_wave": 0.6972930224891302,
+          "firmware_rollout": 0.6416727117927828,
+          "after_rollout": 0.6124517285683281
+        },
+        "promotions": 0,
+        "retrains": 0,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "scheduled": {
+        "auc": {
+          "pre_drift": 0.6462918380252645,
+          "heat_wave": 0.7210828705444888,
+          "firmware_rollout": 0.6753431273893804,
+          "after_rollout": 0.7962939922855493
+        },
+        "promotions": 8,
+        "retrains": 8,
+        "rejected": 0,
+        "failed_offline": 0
+      },
+      "managed": {
+        "auc": {
+          "pre_drift": 0.641980451134716,
+          "heat_wave": 0.713679827541466,
+          "firmware_rollout": 0.6706374682888081,
+          "after_rollout": 0.7714648338156161
+        },
+        "promotions": 3,
+        "retrains": 6,
+        "rejected": 3,
+        "failed_offline": 0
+      },
+      "promotion_effects": [
+        {
+          "day": 72,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.6976700638916178,
+          "auc_after": 0.7301001253923596,
+          "static_auc_after": 0.6912750747791611,
+          "shadow_auc_diff": 0.0294
+        },
+        {
+          "day": 87,
+          "trigger": "data drift (psi: temp_c)",
+          "auc_before": 0.7438238267815651,
+          "auc_after": 0.7303596861739788,
+          "static_auc_after": 0.6935159255511351,
+          "shadow_auc_diff": 0.018
+        },
+        {
+          "day": 117,
+          "trigger": "performance (CUSUM on excess log loss)",
+          "auc_before": 0.6259997544317073,
+          "auc_after": 0.8171895335736744,
+          "static_auc_after": 0.6197402905152278,
+          "shadow_auc_diff": 0.2009
+        }
+      ],
+      "control": {
+        "retrains": 0,
+        "promotions": 0,
+        "rejected": 0
+      },
+      "seed": 99
+    }
+  ],
+  "demo_seed_events": [
+    {
+      "day": 52,
+      "event": "retrain_failed",
+      "trigger": "data drift (ks: temp_c)",
+      "version": null
+    },
+    {
+      "day": 52,
+      "event": "reference_rebased",
+      "window": [
+        39,
+        52
+      ]
+    },
+    {
+      "day": 59,
+      "event": "retrain",
+      "trigger": "performance (CUSUM on excess log loss)",
+      "version": 2
+    },
+    {
+      "day": 65,
+      "event": "rejected",
+      "version": 2,
+      "trigger": "performance (CUSUM on excess log loss)",
+      "reasons": [
+        "AUC lift CI lower bound -0.0236 not above +0.0000"
+      ],
+      "n": 6000.0,
+      "auc_champion": 0.7038,
+      "auc_challenger": 0.7032,
+      "auc_diff": -0.0006,
+      "auc_diff_lo": -0.0236,
+      "auc_diff_hi": 0.0193,
+      "logloss_champion": 0.2522,
+      "logloss_challenger": 0.2521,
+      "ece_challenger": 0.0215
+    },
+    {
+      "day": 72,
+      "event": "retrain",
+      "trigger": "performance (CUSUM on excess log loss)",
+      "version": 3
+    },
+    {
+      "day": 78,
+      "event": "promoted",
+      "version": 3,
+      "trigger": "performance (CUSUM on excess log loss)",
+      "reasons": [
+        "AUC +0.0223 (95% CI +0.0050 to +0.0386), log loss 0.2371"
+      ],
+      "n": 6000.0,
+      "auc_champion": 0.7333,
+      "auc_challenger": 0.7556,
+      "auc_diff": 0.0223,
+      "auc_diff_lo": 0.005,
+      "auc_diff_hi": 0.0386,
+      "logloss_champion": 0.2491,
+      "logloss_challenger": 0.2371,
+      "ece_challenger": 0.0087
+    },
+    {
+      "day": 87,
+      "event": "retrain",
+      "trigger": "data drift (ks: temp_c)",
+      "version": 4
+    },
+    {
+      "day": 93,
+      "event": "rejected",
+      "version": 4,
+      "trigger": "data drift (ks: temp_c)",
+      "reasons": [
+        "AUC lift CI lower bound -0.0050 not above +0.0000",
+        "log loss regressed 0.2385 -> 0.2387"
+      ],
+      "n": 6000.0,
+      "auc_champion": 0.7636,
+      "auc_challenger": 0.7696,
+      "auc_diff": 0.0059,
+      "auc_diff_lo": -0.005,
+      "auc_diff_hi": 0.0183,
+      "logloss_champion": 0.2385,
+      "logloss_challenger": 0.2387,
+      "ece_challenger": 0.0079
+    },
+    {
+      "day": 93,
+      "event": "reference_rebased",
+      "window": [
+        80,
+        93
+      ]
+    },
+    {
+      "day": 100,
+      "event": "retrain",
+      "trigger": "performance (CUSUM on excess log loss)",
+      "version": 5
+    },
+    {
+      "day": 106,
+      "event": "promoted",
+      "version": 5,
+      "trigger": "performance (CUSUM on excess log loss)",
+      "reasons": [
+        "AUC +0.0167 (95% CI +0.0000 to +0.0316), log loss 0.2947"
+      ],
+      "n": 6000.0,
+      "auc_champion": 0.6406,
+      "auc_challenger": 0.6573,
+      "auc_diff": 0.0167,
+      "auc_diff_lo": 0.0,
+      "auc_diff_hi": 0.0316,
+      "logloss_champion": 0.2965,
+      "logloss_challenger": 0.2947,
+      "ece_challenger": 0.0309
+    },
+    {
+      "day": 115,
+      "event": "retrain",
+      "trigger": "data drift (psi: firmware_v2)",
+      "version": 6
+    },
+    {
+      "day": 121,
+      "event": "promoted",
+      "version": 6,
+      "trigger": "data drift (psi: firmware_v2)",
+      "reasons": [
+        "AUC +0.1658 (95% CI +0.1386 to +0.1907), log loss 0.2062"
+      ],
+      "n": 6000.0,
+      "auc_champion": 0.6442,
+      "auc_challenger": 0.8099,
+      "auc_diff": 0.1658,
+      "auc_diff_lo": 0.1386,
+      "auc_diff_hi": 0.1907,
+      "logloss_champion": 0.2856,
+      "logloss_challenger": 0.2062,
+      "ece_challenger": 0.0074
+    },
+    {
+      "day": 130,
+      "event": "retrain",
+      "trigger": "data drift (psi: firmware_v2)",
+      "version": 7
+    },
+    {
+      "day": 136,
+      "event": "rejected",
+      "version": 7,
+      "trigger": "data drift (psi: firmware_v2)",
+      "reasons": [
+        "AUC lift CI lower bound -0.0039 not above +0.0000"
+      ],
+      "n": 6000.0,
+      "auc_champion": 0.8161,
+      "auc_challenger": 0.8242,
+      "auc_diff": 0.0081,
+      "auc_diff_lo": -0.0039,
+      "auc_diff_hi": 0.018,
+      "logloss_champion": 0.2116,
+      "logloss_challenger": 0.2098,
+      "ece_challenger": 0.0108
+    },
+    {
+      "day": 136,
+      "event": "reference_rebased",
+      "window": [
+        123,
+        136
+      ]
+    }
+  ],
+  "runtime_seconds": 878.4
+}
