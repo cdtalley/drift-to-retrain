@@ -6,7 +6,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Data: synthetic](https://img.shields.io/badge/data-synthetic-lightgrey)
 
-**The full production ML lifecycle for a streaming IoT device fleet: drift detection, shadow deployment, champion/challenger promotion and automatic retraining, measured end to end.**
+**A reference implementation of the production ML lifecycle for a simulated IoT fleet: drift detection, shadow deployment, champion/challenger promotion and automatic retraining, measured end to end.**
 
 A failure-prediction model that ships to a device fleet starts decaying the day it ships. Summer heat pushes sensors into ranges it never saw, a carrier swaps towers, a firmware rollout changes *why* devices fail. Nothing errors. Dashboards stay green. The model keeps scoring with confidence while the field team rolls trucks to the wrong devices and misses the ones about to go dark. This repo is the system that catches that decay, builds a replacement, proves the replacement is better on live traffic, and only then swaps it in.
 

@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import html
 import shutil
+import struct
+import zlib
 from pathlib import Path
 
 PORTFOLIO = "https://www.draketalley.ai"
@@ -45,7 +47,10 @@ p{margin:10px 0}.sub{color:var(--muted);margin:0 0 18px;max-width:760px}
 .stat .s{font:11px ui-monospace,Menlo,monospace;color:var(--warn);margin-top:8px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin:16px 0}
 .card h3{margin-top:0}
-.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px}
+.tbl-wrap{margin:16px 0}
+.tbl-hint{display:none;font:12px ui-monospace,Menlo,monospace;color:var(--muted);margin:0 0 6px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px;position:relative}
+.tbl::after{content:"";position:sticky;right:0;top:0;float:right;width:28px;height:0;pointer-events:none;margin-top:-1px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
 th{background:var(--card);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
@@ -55,7 +60,7 @@ code{font-size:.92em;background:#0d1424;padding:1px 5px;border-radius:4px}pre co
 figure{margin:18px 0}figcaption{color:var(--muted);font-size:13px;margin-top:8px}
 svg{display:block;max-width:100%;height:auto}
 .fig{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:hidden}
-.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:var(--bg)}
 .bars{margin:14px 0 4px}.br{display:grid;grid-template-columns:minmax(120px,240px) 1fr 76px;gap:12px;align-items:center;margin:9px 0}
 .bl{font:13.5px ui-monospace,Menlo,monospace;color:#c9d2e4}.bt{background:#0f1730;border-radius:5px;height:20px;overflow:hidden}.bf{height:100%;border-radius:5px}.bv{font:14px ui-monospace,Menlo,monospace;text-align:right}
 th,td{min-width:64px}
@@ -63,7 +68,14 @@ th,td{min-width:64px}
 .two{display:grid;gap:18px;grid-template-columns:1fr 1fr}
 ul.tight{padding-left:20px;margin:8px 0}ul.tight li{margin:5px 0}
 footer{border-top:1px solid var(--border);padding:28px 0 44px;color:var(--muted);font-size:14px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:12px}.stat .v{font-size:22px}.br{grid-template-columns:1fr 70px;gap:4px 10px}.bl{grid-column:1/-1}.desk{display:none}.mob{display:block}.two{grid-template-columns:1fr}header.hero{padding:36px 0 24px}nav .brand{display:none}h2{font-size:21px}}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:12px}.stat .v{font-size:22px}
+.br{grid-template-columns:1fr 70px;gap:4px 10px}.bl{grid-column:1/-1}
+.desk{display:none}.mob{display:block}.two{grid-template-columns:1fr}
+header.hero{padding:36px 0 24px}nav .brand{display:none}h2{font-size:21px}
+.tbl-hint{display:block}
+.tbl{background:linear-gradient(to right,var(--card) 30%,transparent),linear-gradient(to right,transparent,var(--card) 70%) 100%,linear-gradient(to right,rgba(5,7,12,0),rgba(5,7,12,.85));background-repeat:no-repeat;background-size:40px 100%,40px 100%,28px 100%;background-position:0 0,100%,100%;background-attachment:local,local,scroll}
+}
 """
 
 
@@ -71,12 +83,12 @@ def pill(text="Synthetic data"):
     return f'<span class="pill">{esc(text)}</span>'
 
 
-def stat(value, label, synthetic=True):
+def stat(value, label, synthetic=False):
     s = '<div class="s">Synthetic data</div>' if synthetic else ""
     return f'<div class="stat"><div class="v">{esc(str(value))}</div><div class="k">{label}</div>{s}</div>'
 
 
-def stats(items, synthetic=True):
+def stats(items, synthetic=False):
     return '<div class="grid">' + "".join(stat(v, k, synthetic) for v, k in items) + "</div>"
 
 
@@ -87,17 +99,21 @@ def table(headers, rows, numeric=()):
         body += "<tr>" + "".join(
             f'<td class="{"n" if i in numeric else ""}">{c}</td>' for i, c in enumerate(r)
         ) + "</tr>"
-    return f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+    return (
+        '<div class="tbl-wrap"><p class="tbl-hint">Swipe to see more columns</p>'
+        f'<div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div></div>'
+    )
 
 
 def code(text):
     return f"<pre><code>{esc(text)}</code></pre>"
 
 
-def fig_img(src, alt, caption):
+def fig_img(src, alt, caption=""):
+    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
     return (
         f'<figure><div class="fig"><img src="{esc(src)}" alt="{esc(alt)}"></div>'
-        f"<figcaption>{caption} {pill()}</figcaption></figure>"
+        f"{cap}</figure>"
     )
 
 
@@ -119,7 +135,7 @@ def hbar(items, vmax=None, title="", unit="", fmt="{:g}", label_w=None, width=No
 
 def chart_card(title, svg, caption=""):
     cap = f'<p class="sub" style="margin:10px 0 0">{caption}</p>' if caption else ""
-    return f'<div class="card"><h3>{title}{pill()}</h3>{svg}{cap}</div>'
+    return f'<div class="card"><h3>{title}</h3>{svg}{cap}</div>'
 
 
 def flow(nodes, edges, cols=3, node_w=210, node_h=70, gx=56, gy=46, mobile_order=None):
@@ -194,6 +210,49 @@ def flow(nodes, edges, cols=3, node_w=210, node_h=70, gx=56, gy=46, mobile_order
     return f'<div class="fig"><div class="desk">{build("d")}</div><div class="mob">{"".join(mp)}</div></div>'
 
 
+def _png_chunk(tag: bytes, data: bytes) -> bytes:
+    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+
+def _favicon_png(size: int = 32) -> bytes:
+    """Tiny accent-on-dark PNG used as favicon; no third-party deps."""
+    # Solid dark background with a filled accent square inset (readable at 16px).
+    bg = (5, 7, 12, 255)
+    fg = (109, 155, 255, 255)
+    rows = []
+    margin = max(1, size // 8)
+    for y in range(size):
+        row = []
+        for x in range(size):
+            inside = margin <= x < size - margin and margin <= y < size - margin
+            row.extend(fg if inside else bg)
+        rows.append(bytes([0]) + bytes(row))  # filter none
+    raw = b"".join(rows)
+    ihdr = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", zlib.compress(raw, 9))
+        + _png_chunk(b"IEND", b"")
+    )
+
+
+def _png_to_ico(png: bytes) -> bytes:
+    """Wrap a square PNG in a minimal .ico container (PNG-in-ICO)."""
+    # ICONDIR + one ICONDIRENTRY pointing at the PNG payload.
+    return (
+        struct.pack("<HHH", 0, 1, 1)
+        + struct.pack("<BBBBHHII", 32, 32, 0, 0, 1, 32, len(png), 22)
+        + png
+    )
+
+
+def write_favicon(out: Path) -> None:
+    png = _favicon_png(32)
+    (out / "favicon.png").write_bytes(png)
+    (out / "favicon.ico").write_bytes(_png_to_ico(png))
+
+
 def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links=()):
     gh = f"https://github.com/cdtalley/{repo}"
     links = "".join(f'<a class="btn" href="{esc(u)}">{esc(t)}</a>' for t, u in extra_links)
@@ -204,6 +263,8 @@ def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#05070c">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>{CSS}</style></head>
 <body>
 <nav><div class="wrap"><a class="brand" href="{PORTFOLIO}">{AUTHOR}</a>
@@ -219,7 +280,6 @@ def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links
 </div></main>
 <footer><div class="wrap">Built by {AUTHOR}. Every result on this page comes from running the code in
 <a href="{gh}">{repo}</a> on <strong>synthetic data</strong>; no client data is involved.
-This page is generated at deploy time by <code>scripts/build_site.py</code> from the committed output in <code>docs/</code>.
 &middot; <a href="{PORTFOLIO}">draketalley.ai</a></div></footer>
 </body></html>"""
 
@@ -233,6 +293,7 @@ def section(id_, heading, body, sub="", synthetic=False):
 def write_site(out: Path, html_text: str, copy=()):
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html_text, encoding="utf-8")
+    write_favicon(out)
     (out / "img").mkdir(exist_ok=True)
     for src in copy:
         shutil.copy(src, out / "img" / Path(src).name)
