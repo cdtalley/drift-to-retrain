@@ -253,6 +253,9 @@ def write_favicon(out: Path) -> None:
     (out / "favicon.ico").write_bytes(_png_to_ico(png))
 
 
+OG_BASE = "https://drift-to-retrain.vercel.app"
+
+
 def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links=()):
     gh = f"https://github.com/cdtalley/{repo}"
     links = "".join(f'<a class="btn" href="{esc(u)}">{esc(t)}</a>' for t, u in extra_links)
@@ -263,6 +266,10 @@ def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#05070c">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="{OG_BASE}/">
+<meta property="og:image" content="{OG_BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{OG_BASE}/og.png">
+<link rel="canonical" href="{OG_BASE}/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>{CSS}</style></head>
@@ -292,6 +299,9 @@ def section(id_, heading, body, sub="", synthetic=False):
 
 def write_site(out: Path, html_text: str, copy=()):
     out.mkdir(parents=True, exist_ok=True)
+    og = Path(__file__).resolve().parent.parent / "docs" / "og.png"
+    if og.exists():
+        shutil.copy(og, out / "og.png")
     (out / "index.html").write_text(html_text, encoding="utf-8")
     write_favicon(out)
     (out / "img").mkdir(exist_ok=True)
