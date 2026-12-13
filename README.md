@@ -24,9 +24,13 @@ A model that predicts device failures gets worse over time as conditions change,
 
 ## Production context
 
-This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on IoT device telemetry and access-event data, which delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
+This repository is not a port of an employer system. Everything in [Results](#results-synthetic-data) below comes from running this code on synthetic data.
 
-Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) below comes from running this code on synthetic data.
+## Design decisions
+
+- A challenger is promoted only when the lower bound of a paired bootstrap interval on AUC(challenger) minus AUC(champion) is above zero (`GateConfig.min_auc_lift`). A higher point estimate is not enough.
+- Log loss must not get worse, and expected calibration error must stay at or below 0.05, because downstream alert thresholds assume the probabilities mean what they say (`gate.py`).
+- The gate waits for `min_labeled` shadow rows (6,000 by default) and the trigger has a 7-day cooldown, so one noisy day cannot swap the champion.
 
 ---
 
