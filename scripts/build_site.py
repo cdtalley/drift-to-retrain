@@ -104,6 +104,7 @@ for e in R["demo_seed_events"]:
 ev_tbl = table(["Day", f'Event (seed {ST["seed"]})'], ev_rows, numeric=(0,))
 
 body = ""
+body += section("plain", "In plain language", "<p>A model that predicts device failures gets worse over time as conditions change, for example in a heat wave or after a software update. This project watches for that decay, trains a replacement, tests it quietly next to the current model, and switches only when the new one is measurably better. On simulated device fleets, a model that was never retrained fell to a quality score of 0.602 after a software update, while this system held 0.765, and it made no retrains or switches on fleets where nothing had changed. Without this, a team finds out its model is stale from customer complaints, or retrains on a calendar without checking that it helped.</p>")
 body += section(
     "what",
     "What it does",
