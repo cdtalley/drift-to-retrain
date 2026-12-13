@@ -2,6 +2,8 @@
 
 **[Live demo: https://drift-to-retrain.vercel.app](https://drift-to-retrain.vercel.app)** (results from this repo's committed synthetic-data run)
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://drift-to-retrain.vercel.app)
+
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Data: synthetic](https://img.shields.io/badge/data-synthetic-lightgrey)
@@ -15,6 +17,10 @@ A failure-prediction model that ships to a device fleet starts decaying the day 
 Companion project: [iot-incident-agent](https://github.com/cdtalley/iot-incident-agent) detects and explains incidents in the same kind of fleet telemetry. This repo keeps the *models* on that telemetry healthy.
 
 ![Served model quality across a heat wave and a firmware rollout](docs/timeline.png)
+
+## In plain language
+
+A model that predicts device failures gets worse over time as conditions change, for example in a heat wave or after a software update. This project watches for that decay, trains a replacement, tests it quietly next to the current model, and switches only when the new one is measurably better. On simulated device fleets, a model that was never retrained fell to a quality score of 0.602 after a software update, while this system held 0.765, and it made no retrains or switches on fleets where nothing had changed. Without this, a team finds out its model is stale from customer complaints, or retrains on a calendar without checking that it helped.
 
 ## Production context
 
