@@ -24,7 +24,9 @@ A model that predicts device failures gets worse over time as conditions change,
 
 ## Production context
 
-This repository is not a port of an employer system. Everything in [Results](#results-synthetic-data) below comes from running this code on synthetic data.
+At SentriLock (2022–2025), Drake Talley owned the data science and analytics on IoT device telemetry and access-event data. That production work delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
+
+Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) below comes from running this code on synthetic data.
 
 ## Design decisions
 
